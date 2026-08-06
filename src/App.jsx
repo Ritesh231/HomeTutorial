@@ -8,7 +8,7 @@ const courses = [
     tagColor: 'bg-emerald-600 text-white',
     description: 'Personalized 1-on-1 home tutoring aligned with the State Board curriculum. Focuses on core concepts, school homework, and board exam preparation.',
     features: ['In-person home sessions', 'Vetted local tutors', 'Weekly chapter tests', 'Flexible schedule options'],
-    fee: '₹300/hour',
+    fee: '₹400/hour',
   },
   {
     id: 2,
@@ -17,7 +17,7 @@ const courses = [
     tagColor: 'bg-brand-600 text-white',
     description: 'Expert home tuition following the CBSE syllabus and NCERT guidelines. Ideal for student-centered learning and board excellence.',
     features: ['Personalized attention', 'NCERT-aligned practice', 'Regular progress tracking', 'Doubt solving sessions'],
-    fee: '₹400/hour',
+    fee: '₹500/hour',
   },
   {
     id: 3,
@@ -26,7 +26,7 @@ const courses = [
     tagColor: 'bg-amber-500 text-white',
     description: 'Detailed, conceptual home tutoring matching the extensive ICSE & ISC curriculums. Builds strong analytical and practical skills.',
     features: ['Expert subject mentors', 'Comprehensive curriculum', 'Previous year papers', 'Detailed feedback sessions'],
-    fee: '₹500/hour',
+    fee: '₹600/hour',
   },
   {
     id: 4,
@@ -35,7 +35,7 @@ const courses = [
     tagColor: 'bg-purple-600 text-white',
     description: 'Advanced tutoring for Junior College students (Science, Commerce, Arts). Focused preparation for final boards and entrance foundations.',
     features: ['Specialized professors', 'Subject-specific focus', 'Regular test series', 'Time-management training'],
-    fee: '₹100/hour',
+    fee: '₹1000/hour',
   },
 ];
 
@@ -85,7 +85,7 @@ function App() {
 
             {/* Desktop Nav */}
             <nav className="hidden md:flex space-x-1">
-              {['Home','Plans','About','Testimonials','Contact'].map((item) => (
+              {['Home', 'Plans', 'About', 'Testimonials', 'Contact'].map((item) => (
                 <a
                   key={item}
                   href={`#${item.toLowerCase()}`}
@@ -123,7 +123,7 @@ function App() {
           {/* Mobile Menu */}
           {mobileMenuOpen && (
             <div className="md:hidden py-4 border-t border-gray-100">
-              {['Home','Plans','About','Testimonials','Contact'].map((item) => (
+              {['Home', 'Plans', 'About', 'Testimonials', 'Contact'].map((item) => (
                 <a
                   key={item}
                   href={`#${item.toLowerCase()}`}
@@ -475,10 +475,10 @@ function App() {
                   <label className="block text-sm font-semibold text-gray-700 mb-1.5">Plan / Board Interested In</label>
                   <select className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-sm bg-white transition-all">
                     <option value="">Select a plan…</option>
-                    <option>State Board Tutoring (₹300/hr)</option>
-                    <option>CBSE Board Tutoring (₹400/hr)</option>
-                    <option>ICSE Board Tutoring (₹500/hr)</option>
-                    <option>11th & 12th Grade Tutoring (₹100/hr)</option>
+                    <option>State Board Tutoring (₹400/hr)</option>
+                    <option>CBSE Board Tutoring (₹500/hr)</option>
+                    <option>ICSE Board Tutoring (₹600/hr)</option>
+                    <option>11th & 12th Grade Tutoring (₹1000/hr)</option>
                   </select>
                 </div>
                 <div>
@@ -527,8 +527,18 @@ function App() {
             <div>
               <h4 className="font-black mb-5 text-sm uppercase tracking-wider text-gray-300">Contact</h4>
               <ul className="space-y-3 text-gray-400 text-sm">
-                <li>📍 Vetted Tutors Available City-Wide</li>
-                <li>📞 +91 98765 43210</li>
+             <div className="flex flex-col">
+  <a
+    href="https://maps.app.goo.gl/VNB3xdSrXcfoAyARA"
+    className="mb-4"
+  >
+    📍 Vishal Tower, Sector M, N-7, CIDCO, Chhatrapati Sambhajinagar, Maharashtra 431003
+  </a>
+
+  <a href="tel:+919822992383">
+    📞 +91 9822992383
+  </a>
+</div>
                 <li>✉️ support@hometutorial.com</li>
                 <li>🕐 Mon–Sat: 8am – 8pm</li>
               </ul>
