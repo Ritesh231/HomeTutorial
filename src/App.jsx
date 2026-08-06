@@ -51,7 +51,7 @@ const testimonials = [
     name: 'Rohan Mehta',
     score: '98% in CBSE Board',
     avatar: 'RM',
-    color: 'bg-blue-600',
+    color: 'bg-brand-600',
     text: '"Having a dedicated private tutor at home gave me the exact support I needed. I could ask questions freely and learn at my own speed. The progress tracking gave my parents peace of mind."',
   },
   {
