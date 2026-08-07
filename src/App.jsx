@@ -527,29 +527,31 @@ function App() {
             <div>
               <h4 className="font-black mb-5 text-sm uppercase tracking-wider text-gray-300">Contact</h4>
               <ul className="space-y-3 text-gray-400 text-sm">
-             <div className="flex flex-col">
-  <a
-    href="https://maps.app.goo.gl/VNB3xdSrXcfoAyARA"
-    className="mb-4"
-  >
-    📍 Vishal Tower, Sector M, N-7, CIDCO, Chhatrapati Sambhajinagar, Maharashtra 431003
-  </a>
+                <div className="flex flex-col gap-3">
+                  <a
+                    href="https://maps.app.goo.gl/VNB3xdSrXcfoAyARA"
+                    className="mb-4"
+                  >
+                    📍 Vishal Tower, Sector M, N-7, CIDCO, Chhatrapati Sambhajinagar, Maharashtra 431003
+                  </a>
 
-  <a href="tel:+919822992383">
-    📞 +91 9822992383
-  </a>
-</div>
-                <li>✉️ support@hometutorial.com</li>
-                <li>🕐 Mon–Sat: 8am – 8pm</li>
+                  <a href="tel:+919822992383">
+                    📞 +91 9822992383
+                  </a>
+
+                  <a href='mailto:suniltambat.tambat@gmail.com'><li>✉️ suniltambat.tambat@gmail.com</li></a>
+                  <li>🕐 Mon–Sat: 8am – 8pm</li>
+                     </div>
               </ul>
-            </div>
-          </div>
-          <div className="pt-8 border-t border-gray-800 text-center text-gray-500 text-xs">
-            <p>© {new Date().getFullYear()} Home Tutorial. All rights reserved. Built with ❤️ for our students.</p>
+         
           </div>
         </div>
-      </footer>
+        <div className="pt-8 border-t border-gray-800 text-center text-gray-500 text-xs">
+          <p>© {new Date().getFullYear()} Home Tutorial. All rights reserved. Built with ❤️ for our students.</p>
+        </div>
     </div>
+      </footer >
+    </div >
   );
 }
 
