@@ -65,6 +65,36 @@ const testimonials = [
 
 function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    plan: '',
+    requirements: '',
+  });
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleFormSubmit = (e) => {
+    e.preventDefault();
+    const { name, phone, plan, requirements } = formData;
+    
+    // Format message
+    const message = `Hello Tambat Classes Home Tutorial!\n\nI'm interested in home tutoring. Here are my details:\n\n` +
+      `👤 *Name:* ${name || 'Not provided'}\n` +
+      `📞 *Phone Number:* ${phone || 'Not provided'}\n` +
+      `📚 *Plan / Board:* ${plan || 'Not selected'}\n` +
+      `💬 *Requirements / Grade:* ${requirements || 'Not provided'}`;
+
+    const encodedMessage = encodeURIComponent(message);
+    const whatsappUrl = `https://wa.me/919822992383?text=${encodedMessage}`;
+    window.open(whatsappUrl, '_blank');
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-white" style={{ fontFamily: "'Inter', sans-serif" }}>
@@ -460,20 +490,42 @@ function App() {
             {/* Contact Form */}
             <div className="max-w-2xl mx-auto bg-white rounded-3xl shadow-sm border border-gray-100 p-10">
               <h3 className="text-2xl font-black text-gray-900 mb-8 text-center">Find a Tutor</h3>
-              <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
+              <form className="space-y-5" onSubmit={handleFormSubmit}>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 mb-1.5">Parent / Student Name</label>
-                    <input type="text" placeholder="Your full name" className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-sm transition-all" />
+                    <input
+                      type="text"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleInputChange}
+                      placeholder="Your full name"
+                      required
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-sm transition-all"
+                    />
                   </div>
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 mb-1.5">Phone Number</label>
-                    <input type="tel" placeholder="+91 XXXXX XXXXX" className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-sm transition-all" />
+                    <input
+                      type="tel"
+                      name="phone"
+                      value={formData.phone}
+                      onChange={handleInputChange}
+                      placeholder="+91 XXXXX XXXXX"
+                      required
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-sm transition-all"
+                    />
                   </div>
                 </div>
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 mb-1.5">Plan / Board Interested In</label>
-                  <select className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-sm bg-white transition-all">
+                  <select
+                    name="plan"
+                    value={formData.plan}
+                    onChange={handleInputChange}
+                    required
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-sm bg-white transition-all"
+                  >
                     <option value="">Select a plan…</option>
                     <option>State Board Tutoring (₹400/hr)</option>
                     <option>CBSE Board Tutoring (₹500/hr)</option>
@@ -483,10 +535,23 @@ function App() {
                 </div>
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 mb-1.5">Student Grade & Specific Requirements</label>
-                  <textarea rows={4} placeholder="E.g., Grade 9 CBSE, math and science support, schedule preference..." className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-sm resize-none transition-all" />
+                  <textarea
+                    rows={4}
+                    name="requirements"
+                    value={formData.requirements}
+                    onChange={handleInputChange}
+                    placeholder="E.g., Grade 9 CBSE, math and science support, schedule preference..."
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-sm resize-none transition-all"
+                  />
                 </div>
-                <button type="submit" className="w-full py-4 rounded-xl bg-brand-600 text-white font-black text-base hover:bg-brand-700 hover:shadow-lg hover:shadow-brand-600/25 transition-all active:scale-[0.98]">
-                  Request Coordinator Call →
+                <button
+                  type="submit"
+                  className="w-full py-4 rounded-xl bg-brand-600 text-white font-black text-base hover:bg-brand-700 hover:shadow-lg hover:shadow-brand-600/25 transition-all active:scale-[0.98] flex items-center justify-center gap-2"
+                >
+                  <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.717-1.456L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.57 1.977 14.1 1.053 11.998 1.053c-5.437 0-9.861 4.37-9.866 9.8-.001 2.028.532 4.004 1.547 5.751L2.656 21.03l4.636-1.22c-.242-.32-.244-.325-.645-.656zM17.15 14.73c-.28-.14-1.65-.81-1.91-.91-.26-.09-.45-.14-.64.14-.19.28-.73.91-.89 1.1-.16.19-.32.21-.6.07-.28-.14-1.182-.437-2.251-1.392-.83-.74-1.39-1.65-1.55-1.93-.16-.28-.02-.43.12-.57.13-.13.28-.32.42-.48.14-.16.19-.28.28-.46.09-.18.05-.33-.02-.47-.07-.14-.64-1.54-.88-2.11-.23-.56-.47-.48-.64-.49-.16-.01-.35-.01-.54-.01-.19 0-.51.07-.78.37-.27.3-1.03 1.01-1.03 2.46s1.05 2.85 1.2 3.04c.15.19 2.07 3.16 5.01 4.43.7.3 1.25.48 1.68.62.7.22 1.34.19 1.84.11.56-.08 1.65-.67 1.88-1.32.23-.64.23-1.2.16-1.32-.07-.12-.25-.19-.53-.33z"/>
+                  </svg>
+                  Send Details on WhatsApp →
                 </button>
               </form>
             </div>
@@ -551,6 +616,21 @@ function App() {
         </div>
     </div>
       </footer >
+      {/* Floating WhatsApp Button */}
+      <a
+        href="https://wa.me/919822992383"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-6 right-6 z-50 p-4 rounded-full bg-brand-600 text-white shadow-2xl hover:bg-brand-700 hover:scale-110 active:scale-95 transition-all duration-300 group flex items-center justify-center"
+        aria-label="Contact us on WhatsApp"
+      >
+        <svg className="w-7 h-7 fill-current" viewBox="0 0 24 24">
+          <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.717-1.456L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.57 1.977 14.1 1.053 11.998 1.053c-5.437 0-9.861 4.37-9.866 9.8-.001 2.028.532 4.004 1.547 5.751L2.656 21.03l4.636-1.22c-.242-.32-.244-.325-.645-.656zM17.15 14.73c-.28-.14-1.65-.81-1.91-.91-.26-.09-.45-.14-.64.14-.19.28-.73.91-.89 1.1-.16.19-.32.21-.6.07-.28-.14-1.182-.437-2.251-1.392-.83-.74-1.39-1.65-1.55-1.93-.16-.28-.02-.43.12-.57.13-.13.28-.32.42-.48.14-.16.19-.28.28-.46.09-.18.05-.33-.02-.47-.07-.14-.64-1.54-.88-2.11-.23-.56-.47-.48-.64-.49-.16-.01-.35-.01-.54-.01-.19 0-.51.07-.78.37-.27.3-1.03 1.01-1.03 2.46s1.05 2.85 1.2 3.04c.15.19 2.07 3.16 5.01 4.43.7.3 1.25.48 1.68.62.7.22 1.34.19 1.84.11.56-.08 1.65-.67 1.88-1.32.23-.64.23-1.2.16-1.32-.07-.12-.25-.19-.53-.33z"/>
+        </svg>
+        <span className="max-w-0 overflow-hidden group-hover:max-w-xs group-hover:ml-2 font-bold text-sm whitespace-nowrap transition-all duration-300">
+          Chat with Us
+        </span>
+      </a>
     </div >
   );
 }
