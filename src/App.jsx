@@ -85,7 +85,7 @@ function App() {
     const { name, phone, plan, requirements } = formData;
     
     // Format message
-    const message = `Hello Tambat Classes Home Tutorial!\n\nI'm interested in home tutoring. Here are my details:\n\n` +
+    const message = `Hello Tambat Education Home Tutorial!\n\nI'm interested in home tutoring. Here are my details:\n\n` +
       `👤 *Name:* ${name || 'Not provided'}\n` +
       `📞 *Phone Number:* ${phone || 'Not provided'}\n` +
       `📚 *Plan / Board:* ${plan || 'Not selected'}\n` +
@@ -106,10 +106,10 @@ function App() {
             {/* Logo */}
             <a href="#home" className="flex items-center space-x-3">
               <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white font-black text-lg shadow-lg">
-                TC
+                TE
               </div>
               <span className="text-xl font-black text-gray-900 tracking-tight">
-                Tambat Classes Home <span className="text-brand-600">Tutorial</span>
+                Tambat Education Home <span className="text-brand-600">Tutorial</span>
               </span>
             </a>
 
