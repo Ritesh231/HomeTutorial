@@ -50,7 +50,7 @@ const tutors = [
     subjects: ['Biology', 'Chemistry', 'Science'],
     board: 'State Board & CBSE',
     experience: '6 Years',
-    qualification: 'M.Sc',
+    qualification: 'B.Ed. M.Ed. M.Phill',
     rating: 4.9,
     reviews: 65,
     rate: '₹550/hour',
